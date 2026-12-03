@@ -1850,3 +1850,26 @@ a.ch-pr:hover { background: var(--gold); color: #17110a; }
 
 /* Our story: tall portrait photo with six spoons */
 .story img { aspect-ratio: 4 / 5; object-position: 50% 50%; }
+
+/* ===== Punjab + Chutney: editorial photo + kahani (Dishoom style, warm paper) ===== */
+.ed { position: relative; background: #ECE3CF; color: #2a2219; padding: clamp(70px, 9vw, 130px) 0; border-top: 0; overflow: hidden; }
+.ed + .ed { border-top: 1px solid rgba(42, 34, 25, .15); }
+.ed-w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 100px); align-items: start; }
+.ed-r .ed-main { order: 2; }
+.ed figure { margin: 0; }
+.ed-main img, .ed-sm img { display: block; width: 100%; object-fit: cover; border: 1px solid #2a2219; padding: 8px; background: #f7f1e5; box-shadow: 0 30px 50px -30px rgba(42, 34, 25, .55); }
+.ed-main img { aspect-ratio: 4 / 5; }
+.ed figcaption { margin-top: 12px; font: italic 500 1rem/1.45 'Cormorant Garamond', Georgia, serif; color: #4a3f33; }
+.ed figcaption b { font: 600 .7rem 'Jost', sans-serif; font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: #2a2219; margin-right: 4px; }
+.ed-t { padding-top: clamp(10px, 3vw, 40px); }
+.ed-k { margin: 0 0 10px; font: 500 .74rem 'Jost', sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #a0541a; }
+.ed-h { margin: 0; font: 600 clamp(2.8rem, 5.4vw, 4.6rem)/1.02 'Cormorant Garamond', Georgia, serif; letter-spacing: .01em; color: #1f1812; text-transform: none; }
+.ed .pj-gm { margin: 10px 0 0; color: #9b3d12; text-shadow: none; font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+.ed-p { margin: 22px 0 28px; max-width: 40ch; font: 500 clamp(1.15rem, 1.5vw, 1.32rem)/1.65 'Cormorant Garamond', Georgia, serif; color: #2a2219; text-align: justify; hyphens: auto; }
+.ed .ed-b { background: #1f1812; border-color: #1f1812; color: #f3e8d2; }
+.ed .ed-b:hover { background: #a0541a; border-color: #a0541a; color: #fff; }
+.ed-sm { display: flex; gap: 12px; width: 64%; margin: clamp(40px, 6vw, 70px) 0 0 auto; }
+.ed-sm img { aspect-ratio: 5 / 4; flex: 1; min-width: 0; }
+.ed-sm figcaption { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .9rem; }
+.ed-r .ed-sm { margin: clamp(40px, 6vw, 70px) auto 0 0; }
+@media (max-width: 860px) { .ed-w { grid-template-columns: minmax(0, 1fr); } .ed-r .ed-main { order: 0; } .ed-sm { width: 80%; } .ed-p { text-align: left; } }
