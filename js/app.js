@@ -122,7 +122,7 @@
       $('fPick').hidden = have.size > 0; $('fRH').hidden = !ready.length; $('fAH').hidden = !almost.length;
       $('fRN').textContent = ready.length; $('fAN').textContent = almost.length;
       $('fR').innerHTML = ready.map(function (r) { return plate(r); }).join('');
-      $('fA').innerHTML = almost.map(function (x) { return plate(x.r, '<span class="miss">Missing: ' + x.m.map(function (k) { return esc(GA.ing[k][1]); }).join(', ') + '</span>'); }).join('');
+      $('fA').innerHTML = almost.map(function (x) { return plate(x.r, '<span class="miss">Missing: ' + x.m.map(function (k) { return esc(GA.ing[k][0]); }).join(', ') + '</span>'); }).join('');
     };
     left.addEventListener('click', function (e) {
       var b = e.target.closest('.tick'); if (!b) return;

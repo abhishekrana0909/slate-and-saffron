@@ -1,0 +1,73 @@
+/* Pitch black theme. Loaded last, after forest.css: every background is #000,
+   text is warm white, gold is the only accent. Headings are plain serif, no capitals. */
+:root {
+  --f1: #000; --f2: #0A0A0A; --f3: #141414;
+  --paper: #0A0A0A; --paper-ink: #F2ECE2; --paper-mute: #A8A29A;
+  --cream-t: #F2ECE2; --mute-f: #A8A29A; --line: rgba(255, 255, 255, .12);
+  --amber: #B8741E; --amber2: #C98A30; --gold-f: #E0A84A;
+  --bg: #000; --panel: #0A0A0A; --deep: #0A0A0A;
+}
+html, body { background: #000 !important; color: var(--cream-t); }
+
+/* header: black, quiet */
+.top { background: rgba(0, 0, 0, .92) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+.top .links a { font-family: 'Jost', sans-serif !important; font-weight: 400 !important; letter-spacing: .04em !important; text-transform: none !important; font-size: 14px !important; }
+
+/* headings: serif, normal case */
+h2, .sp-t, .ed-h, .pj-t, .ch-t, .pg-h h1, .th-h h2, .hl h2, .tl h2, .cs h2, .news h2, .mock2 h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 500 !important;
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+
+/* ---------- home hero ---------- */
+.hb { position: relative; height: calc(100svh - 72px); min-height: 560px; max-height: 980px; overflow: hidden; background: #000; }
+.hb-img { position: absolute; top: 50%; left: 20%; height: 105%; width: auto; max-width: none; transform: translateY(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 88%, transparent 100%); }
+.hb-t { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hb h1 { font: 500 clamp(44px, 4.8vw, 74px)/1.1 'Cormorant Garamond', Georgia, serif !important; color: #fff !important; letter-spacing: 0 !important; text-transform: none !important; max-width: 15ch; }
+.hb h1 em { color: var(--gold-f); }
+.hb-btn { display: inline-block; margin-top: 34px; border: 1px solid rgba(255, 255, 255, .75); padding: 13px 28px; font: 400 14px 'Jost', sans-serif; letter-spacing: .06em; color: #fff; transition: background .25s, color .25s; }
+.hb-btn:hover, .hb-btn:focus-visible { background: #fff; color: #000; }
+@media (max-width: 760px) {
+  .hb { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; }
+  .hb-img { position: relative; top: 0; left: 50%; height: auto; width: 175%; transform: translateX(-48%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .hb-t { height: auto; margin-top: -40px; padding-bottom: 56px; }
+  .hb h1 { font-size: 40px !important; }
+}
+
+/* ---------- sections: everything on black ---------- */
+.sp-d, .sp-d2, .sp-cream .sp-c, .ed, .ed-r, .th, .tl, .mock2, .story-s, .pg-h, .pj.sub, .ch.sub, .cm, .dark, .sec { background: #000 !important; color: var(--cream-t) !important; }
+.sp-d2 { background: #050505 !important; }
+.sp-cream .sp-c, .ed-r, .ed { border-top: 1px solid rgba(255, 255, 255, .08); }
+.sp-cream .cap, .ed-r .ed-k { color: var(--gold-f) !important; }
+.sp-cream .cols, .sp-cream .cols p, .ed-r .ed-p, .ed-r figcaption { color: var(--mute-f) !important; }
+.mock2-bd { background: linear-gradient(90deg, rgba(0, 0, 0, .95) 0%, rgba(0, 0, 0, .8) 40%, rgba(0, 0, 0, .2) 75%) !important; }
+.sub .pj-bd, .sub .ch-bd { background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .65) 70%, #000 100%) !important; }
+.rhero::after { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .5) 36%, rgba(0, 0, 0, .1) 72%) !important; }
+.dr-jump { background: linear-gradient(180deg, #000 70%, transparent) !important; }
+
+/* newsletter: black with a gold rule instead of the amber block */
+.news { background: #000 !important; border-top: 1px solid rgba(224, 168, 74, .35); border-bottom: 1px solid rgba(255, 255, 255, .08); color: var(--cream-t) !important; }
+.news .kick { color: var(--gold-f) !important; }
+.news input { background: #0A0A0A !important; color: var(--cream-t) !important; border-color: rgba(255, 255, 255, .2) !important; }
+.news .btn.gold { background: transparent !important; border: 1px solid var(--gold-f) !important; color: var(--gold-f) !important; }
+.news .btn.gold:hover { background: var(--gold-f) !important; color: #000 !important; }
+
+/* cards */
+.rp-c, .rc, .ch-c, .met aside, .ing, .xc, .plate { background: #0A0A0A !important; border-color: rgba(255, 255, 255, .1) !important; color: var(--cream-t) !important; }
+.ing { border-top: 2px solid var(--gold-f) !important; }
+.ing h2, .ing li, .ing label, .ing .u, .ing b { color: var(--cream-t) !important; }
+.met aside:first-of-type { background: rgba(224, 168, 74, .08) !important; }
+.rp-lv, .rc-lv { background: rgba(0, 0, 0, .8) !important; }
+.rc-sv { background: #000 !important; }
+.met li .n { background: #000 !important; }
+
+/* buttons: outline white, gold for the main one */
+.btn { border-radius: 0 !important; }
+.btn.gold, .ed .ed-b { background: transparent !important; border: 1px solid var(--gold-f) !important; color: var(--gold-f) !important; }
+.btn.gold:hover, .ed .ed-b:hover { background: var(--gold-f) !important; color: #000 !important; }
+.chip.on { background: var(--gold-f) !important; border-color: var(--gold-f) !important; color: #000 !important; }
+
+/* footer */
+.foot { background: #000 !important; border-top: 1px solid rgba(255, 255, 255, .08); }
