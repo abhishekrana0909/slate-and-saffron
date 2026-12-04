@@ -1,0 +1,115 @@
+/* ===================================================================
+   LIGHT EDITORIAL THEME (Love & Lemons + Food52 look), loaded after style.css
+   Photo sections keep dark overlays and light text through scoped variables.
+   =================================================================== */
+:root {
+  --bg: #FBF8F2; --panel: #FFFFFF; --deep: #F2ECE1; --ink: #1F1A14; --mute: #62584C;
+  --line: rgba(31, 26, 20, .14); --gold: #C27A12; --terra: #C27A12;
+  --cream: #F6F1E7; --cream-ink: #1F1A14;
+  --script: 'Cormorant Garamond', Georgia, serif;
+}
+html, body { background: var(--bg) !important; }
+body { color: var(--mute); }
+h1, h2, h3 { color: var(--ink); }
+h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: -.005em; }
+
+/* photo sections stay dark: give them light text */
+.hero, .hl, .th, .mock2, .rhero, .pj-front, .ch-front, .acc-p, .cs-hi, .m-a, .rcs-h {
+  --ink: #F6EFE0; --mute: #DCD2BF; --line: rgba(246, 239, 224, .22); --gold: #E0A030;
+}
+.hero-t h1, .mk-n { font-family: 'Great Vibes', cursive !important; font-weight: 400 !important; }
+
+/* header: white bar */
+.top { background: rgba(255, 255, 255, .94) !important; border-bottom: 1px solid var(--line); box-shadow: 0 4px 18px -14px rgba(31, 26, 20, .4); }
+.top .mk-n { color: #1F1A14; }
+.links a { color: #1F1A14; }
+.links a:hover, .links a.on { color: var(--gold); }
+.burger span { background: #1F1A14; }
+
+/* buttons + chips */
+.btn { border-color: rgba(31, 26, 20, .35); color: var(--ink); border-radius: 99px; }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.gold { background: #F5C542; border-color: #F5C542; color: #1F1A14; }
+.btn.gold:hover { background: #1F1A14; border-color: #1F1A14; color: #fff; }
+.hero .btn { border-color: rgba(246, 239, 224, .6); color: #F6EFE0; }
+.chip, .jump a { background: #fff; color: var(--ink); border-color: var(--line); }
+.chip.on { background: #1F1A14; border-color: #1F1A14; color: #fff; }
+.kick { color: var(--gold); }
+
+/* plain sections */
+.story-s { background: #F3EDE2 !important; }
+.story-s::before { display: none; }
+.pg-h { background: #F3EDE2 !important; color: var(--ink); border-bottom: 1px solid var(--line); }
+.news { background: #F2ECE1 !important; }
+.news::before { opacity: .15; }
+.news-f input { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.foot { background: #EDE6D8 !important; }
+select option { background: #fff; color: #1F1A14; }
+.fb-top select, .fb-top #q { color: var(--ink); }
+input[type=search], input[type=text], input[type=email] { color: var(--ink); }
+
+/* section headings sized for a serif */
+.acc-h h2, .th-h h2, .tl h2, .sec h2, .pg-h h1, .news h2 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.05; }
+.hl-in h2, .mock2-t h2 { font-size: clamp(2.6rem, 5vw, 4.4rem) !important; line-height: 1.04; }
+
+/* ===== recipe cards: Love & Lemons white cards ===== */
+.rp-c, .rc { background: #fff !important; border: 1px solid rgba(31, 26, 20, .1) !important; border-radius: 6px !important; box-shadow: 0 12px 30px -22px rgba(31, 26, 20, .45) !important; }
+.rp-c:hover, .rc:hover { border-color: rgba(31, 26, 20, .25) !important; box-shadow: 0 22px 40px -24px rgba(31, 26, 20, .5) !important; }
+.rp-bd strong, .rc-in h3, .rc-in h3 a { color: #1F1A14 !important; }
+.rp-bd em, .rc-d { color: #62584C !important; }
+.rp-mt, .rc-m { border-top-color: rgba(31, 26, 20, .1) !important; color: #62584C !important; }
+.rp-mt b, .rc-m > span, .rp-mt .spice u, .rc-m .spice em { color: #62584C !important; }
+.rp-tg, .rc-b { border-radius: 2px !important; background: #F5C542 !important; color: #1F1A14 !important; }
+.rc-sv { background: #fff; color: #1F1A14; border-color: var(--line); }
+
+/* home sections that sat on dark */
+.acc { background: var(--bg) !important; }
+.acc-h h2, .acc-h .lead { color: var(--ink); }
+.th { background: #1C1A18; }
+.tl { background: var(--bg) !important; }
+.hl-m { background: #1C1A18; }
+
+/* sub pages (Punjabi, Chutney, regions, moods, continents, drinks): dark cover, light body */
+.pj.sub, .ch.sub { background: var(--bg) !important; }
+.sub .pj-bd, .sub .ch-bd { background: linear-gradient(180deg, rgba(20, 17, 14, .55), rgba(20, 17, 14, .7) 70%, rgba(20, 17, 14, .2)) !important; }
+.sub .pj-bg, .sub .ch-bg { opacity: 1 !important; }
+.pj-h h2, .pj-h em, .pj-h span { color: var(--ink); }
+.pj-h { border-bottom-color: var(--line); }
+.pj-end, .pj-ch { color: var(--ink); }
+.ch-c { background: #fff !important; border-color: rgba(31, 26, 20, .12) !important; color: var(--ink); }
+.ch-c h2 { color: #1F1A14 !important; }
+.ch-c p, .ch-c .ch-w { color: #62584C; }
+.ch-meta > span:not(.spice) { background: rgba(255, 255, 255, .15); }
+.ch-in li, .ch-st ol li { color: var(--ink); }
+.ch-tp li { color: #62584C; }
+.dr-jump { background: linear-gradient(180deg, var(--bg) 70%, transparent) !important; }
+
+/* recipe page */
+.rhero::after { background: linear-gradient(0deg, rgba(20, 17, 14, .82) 0%, rgba(20, 17, 14, .45) 34%, rgba(20, 17, 14, .1) 70%) !important; }
+.ing { background: #fff !important; border: 1px solid rgba(31, 26, 20, .12) !important; border-top: 3px solid #F5C542 !important; box-shadow: 0 18px 40px -28px rgba(31, 26, 20, .45) !important; }
+.ing li:hover { background: #FBF3DF; }
+.met li .n { background: #fff; }
+.met aside { background: #fff; border-color: rgba(31, 26, 20, .12); }
+.met aside:first-of-type { background: #FFF6DE; }
+.r-st b { color: var(--ink); }
+.cm { background: var(--bg); }
+
+/* editorial (Punjab, Chutney home) already light */
+.ed { background: #F3EDE2; }
+
+/* mocktail + mood keep photo look */
+.mock2-c a { color: #F6EFE0; }
+
+/* fixes */
+.tl-s strong { color: #1F1A14 !important; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; text-shadow: none !important; }
+.top .mk-n { white-space: nowrap; font-size: 2rem; line-height: 1; }
+.top .mark { align-items: center; }
+.foot { background: #1F1A14 !important; color: #DCD2BF; --ink: #F6EFE0; --mute: #CFC5B2; --line: rgba(246, 239, 224, .2); }
+.foot a { color: #F6EFE0; }
+.foot .to-top { border-color: rgba(246, 239, 224, .4); color: #F6EFE0; }
+
+/* sub-page covers end exactly where the light page starts */
+.sub .pj-bg, .sub .ch-bg { height: 66vh !important; -webkit-mask: linear-gradient(#000 82%, transparent) !important; mask: linear-gradient(#000 82%, transparent) !important; }
+.sub .pj-bd, .sub .ch-bd { height: 66vh !important; background: linear-gradient(180deg, rgba(20, 17, 14, .5), rgba(20, 17, 14, .6) 70%, rgba(251, 248, 242, 0) 100%) !important; }
+.sub .pj-front, .sub .ch-front { min-height: calc(66vh - clamp(90px, 10vw, 130px) - 40px) !important; padding-bottom: 30px; }
+.sub .ch-front .ch-meta > span:not(.spice) { color: #F6EFE0; border-color: rgba(246, 239, 224, .4); }
