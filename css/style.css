@@ -1873,3 +1873,27 @@ a.ch-pr:hover { background: var(--gold); color: #17110a; }
 .ed-sm figcaption { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .9rem; }
 .ed-r .ed-sm { margin: clamp(40px, 6vw, 70px) auto 0 0; }
 @media (max-width: 860px) { .ed-w { grid-template-columns: minmax(0, 1fr); } .ed-r .ed-main { order: 0; } .ed-sm { width: 80%; } .ed-p { text-align: left; } }
+
+/* ===== HERO: Food52-style full photo + Love & Lemons recipe card ===== */
+.hero { min-height: min(92vh, 860px); background: #141210; }
+.hero > img { left: 0 !important; right: 0 !important; width: 100% !important; -webkit-mask-image: none !important; mask-image: none !important; object-position: 55% 50%; filter: brightness(1.08) saturate(1.12) contrast(1.02) !important; }
+.hero::after { background: linear-gradient(0deg, rgba(14, 12, 10, .86) 0%, rgba(14, 12, 10, .45) 30%, rgba(14, 12, 10, 0) 58%), linear-gradient(90deg, rgba(14, 12, 10, .5) 0%, rgba(14, 12, 10, 0) 45%) !important; }
+.hero-t.wrap { position: relative; z-index: 3; }
+.hero-t .kick { margin-bottom: 14px; }
+.hero-t h1 { font-size: clamp(3.6rem, 9vw, 8.4rem) !important; text-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+.hero-b .btn { border-radius: 99px; padding: 14px 28px; }
+.hero-b .btn.gold { background: #fff; border-color: #fff; color: #17110a; }
+.hero-b .btn.gold:hover { background: var(--gold); border-color: var(--gold); }
+.hero-q { border-radius: 99px; padding: 6px 6px 6px 8px; }
+.hero-q button { border-radius: 99px; }
+.hc { position: absolute; z-index: 4; right: clamp(20px, 6vw, 110px); top: 50%; transform: translateY(-50%); width: min(370px, 32vw); }
+.hc-c { display: flex; flex-direction: column; gap: 8px; padding: 26px 28px 24px; background: #fffdf8; color: #1b140c; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
+.hc-c:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -20px rgba(0, 0, 0, .65); }
+.hc-k { font: 600 .66rem 'Jost', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #a0541a; }
+.hc-c strong { font: 600 1.75rem/1.12 'Cormorant Garamond', Georgia, serif; color: #1b140c; }
+.hc-c em { font: 400 .95rem/1.55 'Jost', sans-serif; font-style: normal; color: #4a4036; }
+.hc-m { font: 500 .78rem 'Jost', sans-serif; letter-spacing: .08em; color: #7a6d5c; }
+.hc-c b { align-self: flex-start; margin-top: 6px; padding: 6px 12px; background: #f5c542; color: #1b140c; font: 700 .72rem 'Jost', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.hc-c[hidden] { display: none; }
+@media (max-width: 900px) { .hc { position: relative; right: auto; top: auto; transform: none; width: auto; margin: 0 20px 30px; } .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; } }
+.hero::after { background: linear-gradient(0deg, rgba(14, 12, 10, .86) 0%, rgba(14, 12, 10, .4) 32%, rgba(14, 12, 10, 0) 60%), linear-gradient(90deg, rgba(14, 12, 10, .72) 0%, rgba(14, 12, 10, .45) 34%, rgba(14, 12, 10, 0) 60%) !important; }

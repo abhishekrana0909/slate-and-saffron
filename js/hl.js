@@ -223,3 +223,10 @@
   var t = new URLSearchParams(location.search).get('t'); if (!t) return;
   var c = document.querySelector('.dr-f .chip[data-dt="' + t + '"]'); if (c) c.click();
 })();
+
+// ---- Hero card: a different recipe every day ----
+(function () {
+  var cs = [].slice.call(document.querySelectorAll('.hc-c')); if (!cs.length) return;
+  var d = Math.floor(Date.now() / 86400000) % cs.length;
+  cs.forEach(function (c, i) { c.hidden = i !== d; });
+})();
