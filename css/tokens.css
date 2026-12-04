@@ -1,0 +1,71 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-cream-50: #FFFDF8;
+  --primitive-color-cream-100: #FBF8F2;
+  --primitive-color-cream-200: #F3EDE2;
+  --primitive-color-cream-300: #ECE3CF;
+  --primitive-color-ink-400: #9A8E7E;
+  --primitive-color-ink-600: #62584C;
+  --primitive-color-ink-900: #1F1A14;
+  --primitive-color-saffron-300: #F0B54A;
+  --primitive-color-saffron-500: #C27A12;
+  --primitive-color-saffron-700: #8E5208;
+  --primitive-color-turmeric-400: #F5C542;
+  --primitive-color-turmeric-500: #F2B93B;
+  --primitive-color-leaf-700: #1B7A42;
+  --primitive-color-chilli-700: #B23A26;
+  --primitive-color-white: #FFFFFF;
+  --primitive-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --primitive-font-sans: 'Jost', system-ui, sans-serif;
+  --primitive-font-script: 'Great Vibes', cursive;
+  --primitive-font-gurmukhi: 'Noto Sans Gurmukhi', sans-serif;
+  --primitive-space-1: 4px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-6: 24px;
+  --primitive-space-8: 32px;
+  --primitive-space-12: 48px;
+  --primitive-space-16: 64px;
+  --primitive-space-24: 96px;
+  --primitive-radius-sm: 4px;
+  --primitive-radius-md: 8px;
+  --primitive-radius-lg: 16px;
+  --primitive-radius-pill: 999px;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-background: #FBF8F2;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F3EDE2;
+  --color-foreground: #1F1A14;
+  --color-muted-foreground: #62584C;
+  --color-brand: #C27A12;
+  --color-brand-text: #8E5208;
+  --color-cta: #F5C542;
+  --color-on-cta: #1F1A14;
+  --color-easy: #1B7A42;
+  --color-hard: #B23A26;
+  --color-focus: #8E5208;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-logo: 'Great Vibes', cursive;
+}
+
+/* === COMPONENTS === */
+:root {
+  --card-bg: #FFFFFF;
+  --card-radius: 8px;
+  --card-padding: 24px;
+  --button-bg: #F5C542;
+  --button-fg: #1F1A14;
+  --button-radius: 999px;
+  --button-min-height: 46px;
+  --chip-bg: #FFFFFF;
+  --chip-radius: 999px;
+  --chip-min-height: 44px;
+}

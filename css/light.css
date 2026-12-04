@@ -3,8 +3,9 @@
    Photo sections keep dark overlays and light text through scoped variables.
    =================================================================== */
 :root {
-  --bg: #FBF8F2; --panel: #FFFFFF; --deep: #F2ECE1; --ink: #1F1A14; --mute: #62584C;
-  --line: rgba(31, 26, 20, .14); --gold: #C27A12; --terra: #C27A12;
+  /* site variables now read from the design tokens (css/tokens.css, built from design-system/tokens.json) */
+  --bg: var(--color-background); --panel: var(--color-surface); --deep: var(--color-surface-alt); --ink: var(--color-foreground); --mute: var(--color-muted-foreground);
+  --line: rgba(31, 26, 20, .14); --gold: var(--color-brand); --terra: var(--color-brand); --gold-text: var(--color-brand-text);
   --cream: #F6F1E7; --cream-ink: #1F1A14;
   --script: 'Cormorant Garamond', Georgia, serif;
 }
@@ -113,3 +114,19 @@ input[type=search], input[type=text], input[type=email] { color: var(--ink); }
 .sub .pj-bd, .sub .ch-bd { height: 66vh !important; background: linear-gradient(180deg, rgba(20, 17, 14, .5), rgba(20, 17, 14, .6) 70%, rgba(251, 248, 242, 0) 100%) !important; }
 .sub .pj-front, .sub .ch-front { min-height: calc(66vh - clamp(90px, 10vw, 130px) - 40px) !important; padding-bottom: 30px; }
 .sub .ch-front .ch-meta > span:not(.spice) { color: #F6EFE0; border-color: rgba(246, 239, 224, .4); }
+
+/* ===== UI/UX audit fixes (ui-ux-pro-max): contrast 4.5:1, 44px targets, focus ring, min text size ===== */
+
+.kick, .ed-k, .count b, .tl-m, .tl-s b, .r-st small, .ch-r, .ch-go, .rp-mt .spice u { color: var(--gold-text); }
+.ed-k { color: #7F420F; }
+.hero .kick, .hl .kick, .th .kick, .mock2 .kick, .pj-front .kick, .ch-front .kick, .rh-o .kick { color: #F0B54A; }
+.kick, .ed-k, .rp-tg, .rc-b, .rp-lv, .rc-lv, .hc-k { font-size: max(.72rem, 11.5px) !important; }
+.rp-lv, .rc-lv { background: #F2B93B !important; color: #1F1A14 !important; }
+.rp-lv.lv1, .rc-lv.lv1 { background: #1B7A42 !important; color: #fff !important; }
+.rp-lv.lv3, .rc-lv.lv3 { background: #B23A26 !important; color: #fff !important; }
+.chip, .jump a, .hero-c a, .mock2-c a, .ch-f button, .serv button, .rc-sv { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn { min-height: 46px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #8E5208 !important; outline-offset: 3px !important; }
+.hero a:focus-visible, .hero button:focus-visible, .hl a:focus-visible, .mock2 a:focus-visible { outline-color: #F0B54A !important; }
+@media (max-width: 760px) { .links a { padding: 12px 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
