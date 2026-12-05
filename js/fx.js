@@ -214,3 +214,53 @@
   window.addEventListener('resize', onScroll);
   tick();
 })();
+
+// Live steam rising from the bowl on the home hero.
+(function () {
+  var cv = document.querySelector('.hx-steam');
+  if (!cv) return;
+  var g = cv.getContext('2d'), W = 800, H = 446, N = 34, S = 192;
+  cv.width = W; cv.height = H;
+  function noise(seed) {
+    var o = document.createElement('canvas'); o.width = o.height = S;
+    var c = o.getContext('2d');
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 70; i++) {
+      var a = rnd() * 6.283, d = Math.sqrt(rnd()) * S * .3, r = S * (.05 + rnd() * .13);
+      var x = S / 2 + Math.cos(a) * d * .7, y = S / 2 + Math.sin(a) * d;
+      var gr = c.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(222,214,206,' + (.05 + rnd() * .1) + ')');
+      gr.addColorStop(1, 'rgba(222,214,206,0)');
+      c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    return o;
+  }
+  var tex = [noise(11), noise(97), noise(433), noise(1201)];
+  function draw(t) {
+    g.clearRect(0, 0, W, H);
+    for (var i = 0; i < N; i++) {
+      var k = (t / (7 + (i % 5)) + i * .618) % 1;
+      var side = ((i * .381) % 1) - .5;
+      var x = W * .5 + side * W * (.2 + k * .16) + Math.sin(k * 5 + i) * W * .03 * k;
+      var y = H * .74 - k * H * .52;
+      var size = W * (.09 + k * .19);
+      g.save();
+      g.globalAlpha = Math.sin(Math.PI * Math.min(1, k * 1.05)) * (1 - k * .35) * .3;
+      g.translate(x, y);
+      g.rotate(i + k * (i % 2 ? 1.3 : -1.3));
+      g.drawImage(tex[i % 4], -size / 2, -size * .65, size, size * 1.3);
+      g.restore();
+    }
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(3); return; }
+  var seen = true, last = 0;
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv);
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!seen || now - last < 32) return;
+    last = now;
+    draw(now / 1000);
+  }
+  draw(3);
+  requestAnimationFrame(frame);
+})();
