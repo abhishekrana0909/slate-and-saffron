@@ -264,3 +264,73 @@
   draw(3);
   requestAnimationFrame(frame);
 })();
+
+// Continents: carousel whose side cards turn inwards.
+(function () {
+  var box = document.getElementById('cf');
+  if (!box) return;
+  var stage = box.querySelector('.cf-s'), cards = [].slice.call(box.querySelectorAll('.cf-c')), n = cards.length;
+  var pos = 0, hold = false, down = null, moved = 0;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place() {
+    var w = cards[0].offsetWidth;
+    cards.forEach(function (c, i) {
+      var o = ((i - pos) % n + n) % n;
+      if (o > n / 2) o -= n;
+      var d = Math.abs(o);
+      c.style.transform = 'translate3d(' + (o * w * 1.17) + 'px,0,' + (-100 * d) + 'px) rotateY(' + (-40 * o) + 'deg)';
+      c.style.opacity = d > 2.3 ? 0 : 1;
+      c.style.zIndex = 10 - Math.round(d);
+      c.style.pointerEvents = d > 2.3 ? 'none' : '';
+      c.tabIndex = d < .5 ? 0 : -1;
+    });
+  }
+  function go(d) { pos = Math.round(pos) + d; place(); }
+  [].slice.call(box.querySelectorAll('.cf-n button')).forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.d); }); });
+  stage.addEventListener('pointerdown', function (e) { down = { x: e.clientX, p: pos }; moved = 0; });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - down.x;
+    moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) { box.classList.add('drag'); pos = down.p - dx / cards[0].offsetWidth; place(); }
+  }, { passive: true });
+  function up() { if (!down) return; down = null; box.classList.remove('drag'); pos = Math.round(pos); place(); }
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function (e) {
+      if (moved > 6) { e.preventDefault(); return; }
+      var o = ((i - pos) % n + n) % n;
+      if (o > n / 2) o -= n;
+      if (o) { e.preventDefault(); go(o); }
+    });
+  });
+  box.addEventListener('pointerenter', function () { hold = true; });
+  box.addEventListener('pointerleave', function () { hold = false; });
+  box.addEventListener('focusin', function () { hold = true; });
+  box.addEventListener('focusout', function () { hold = false; });
+  window.addEventListener('resize', place);
+  place();
+  if (!still) setInterval(function () { if (!hold && !down && !document.hidden) go(1); }, 2800);
+})();
+
+// Photo columns drift in opposite directions while the page scrolls.
+(function () {
+  var wall = document.getElementById('px');
+  if (!wall || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cols = [].slice.call(wall.querySelectorAll('.px-c')), busy = false;
+  function draw() {
+    busy = false;
+    var r = wall.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    cols.forEach(function (c, i) {
+      var room = Math.max(0, c.offsetHeight - r.height);
+      c.style.transform = 'translate3d(0,' + (-room * (i % 2 ? 1 - p : p)) + 'px,0)';
+    });
+  }
+  function ask() { if (!busy) { busy = true; requestAnimationFrame(draw); } }
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  window.addEventListener('load', ask);
+  draw();
+})();
