@@ -47,23 +47,66 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && topbar.classList.contains('open')) { burger.click(); burger.focus(); } });
   }
 
+  // ----- discover menu -----
+  var ddb = document.querySelector('.dd-b'), ddm = $('ddM');
+  if (ddb && ddm) {
+    var ddSet = function (o) { ddm.hidden = !o; ddb.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    ddb.addEventListener('click', function (e) { e.stopPropagation(); ddSet(ddm.hidden); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) ddSet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ddm.hidden) { ddSet(false); ddb.focus(); } });
+  }
+
+  // ----- search overlay: instant results from the recipe data -----
+  var qs = $('qs'), qsI = $('qsI'), qsR = $('qsR'), qsE = $('qsE'), qsAll = $('qsAll'), qsOpener = null, qsAct = -1;
+  if (qs) {
+    var hay = GA.recipes.map(function (r) { return [r, (r.n + ' ' + r.cn + ' ' + (GA.conts[r.c] || '') + ' ' + (r.reg || []).join(' ') + ' ' + (r.drink ? 'mocktail drink' : '') + ' ' + r.f.map(function (k) { return GA.ing[k] ? GA.ing[k][0] : ''; }).join(' ')).toLowerCase()]; });
+    var qsDraw = function () {
+      var q = qsI.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), hits = [];
+      qsAct = -1;
+      if (words.length) hay.forEach(function (h) { if (words.every(function (w) { return h[1].indexOf(w) >= 0; })) hits.push(h[0]); });
+      hits.sort(function (a, b) { return (a.n.toLowerCase().indexOf(q) >= 0 ? 0 : 1) - (b.n.toLowerCase().indexOf(q) >= 0 ? 0 : 1); });
+      qsR.innerHTML = hits.slice(0, 8).map(function (r, i) { return '<li role="option" id="qso' + i + '" aria-selected="false"><a href="' + ROOT + 'r/' + r.id + '/"><img src="' + ROOT + 'images/' + r.id + '/round.webp" alt="" width="48" height="48" loading="lazy"><span><strong>' + esc(r.n) + '</strong><small>' + esc(r.cn) + ' · ' + r.t + ' min' + (r.drink ? ' · Mocktail' : '') + '</small></span></a></li>'; }).join('');
+      qsE.textContent = !words.length ? 'Try paneer, pasta, Mexico or mango.' : hits.length ? hits.length + (hits.length === 1 ? ' recipe found' : ' recipes found') + (hits.length > 8 ? ', showing the first 8.' : '.') : 'No recipe matches "' + qsI.value.trim() + '". Try a single ingredient.';
+      qsAll.href = ROOT + 'recipes/' + (words.length ? '?q=' + encodeURIComponent(qsI.value.trim()) : '');
+    };
+    var qsMark = function () { var it = qsR.querySelectorAll('li'); it.forEach(function (li, i) { li.setAttribute('aria-selected', i === qsAct ? 'true' : 'false'); }); qsI.setAttribute('aria-activedescendant', qsAct >= 0 ? 'qso' + qsAct : ''); };
+    var qsOpen = function (e) { qsOpener = e && e.currentTarget; qs.hidden = false; document.body.style.overflow = 'hidden'; qsI.focus(); qsDraw(); };
+    var qsClose = function () { qs.hidden = true; document.body.style.overflow = ''; if (qsOpener) qsOpener.focus(); };
+    document.querySelectorAll('[data-qs]').forEach(function (b) { b.addEventListener('click', qsOpen); });
+    qs.querySelectorAll('[data-qsx]').forEach(function (b) { b.addEventListener('click', qsClose); });
+    qsI.addEventListener('input', qsDraw);
+    qsI.addEventListener('keydown', function (e) {
+      var it = qsR.querySelectorAll('li');
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (it.length) { qsAct = (qsAct + 1) % it.length; qsMark(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (it.length) { qsAct = (qsAct - 1 + it.length) % it.length; qsMark(); } }
+      else if (e.key === 'Enter') { e.preventDefault(); var a = qsAct >= 0 ? it[qsAct].querySelector('a') : null; location.href = a ? a.href : qsAll.href; }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !qs.hidden) qsClose();
+      if (e.key === '/' && qs.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); qsOpen(); }
+      if (e.key === 'Tab' && !qs.hidden) { var f = qs.querySelectorAll('input, button, a[href]'), first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    });
+  }
+
   // ----- save hearts on cards -----
   var savedList = store.get('ga:saved', []);
   var paintHearts = function () { document.querySelectorAll('.rc-sv').forEach(function (b) { var on = savedList.indexOf(b.dataset.id) >= 0; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '♥' : '♡'; }); };
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.rc-sv') : null; if (!b) return;
     var i = savedList.indexOf(b.dataset.id); if (i >= 0) savedList.splice(i, 1); else savedList.push(b.dataset.id);
-    store.set('ga:saved', savedList); paintHearts();
+    store.set('ga:saved', savedList); paintHearts(); toast(savedList.indexOf(b.dataset.id) >= 0 ? 'Saved to your cookbook' : 'Removed from your cookbook');
   });
   paintHearts();
+  var svN = $('svN'); var paintCount = function () { var n = store.get('ga:saved', []).filter(function (id) { return byId[id]; }).length; if (svN) { svN.textContent = n; svN.hidden = !n; } }; paintCount();
+  function toast(t) { paintCount(); var el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast fixed'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('show'); }, 2200); }
 
   // ----- newsletter (no mail service is connected yet, so the address stays on this device) -----
   var news = $('news');
   if (news) news.addEventListener('submit', function (e) {
     e.preventDefault();
     var em = $('nEmail').value.trim(), m = $('newsM');
-    if (!/^[^@s]+@[^@s]+.[^@s]+$/.test(em)) { m.textContent = 'Please enter a valid email address.'; return; }
-    store.set('ga:news', em); m.textContent = 'Thank you. Your seat is noted. Sunday emails begin once the newsletter is switched on.'; $('nEmail').value = '';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = 'Please enter a valid email address.'; m.className = 'news-m err'; $('nEmail').setAttribute('aria-invalid', 'true'); $('nEmail').focus(); return; }
+    $('nEmail').removeAttribute('aria-invalid'); store.set('ga:news', em); m.className = 'news-m ok'; m.textContent = 'Thank you. Your address is saved in this browser only: our email service is not live yet, so nothing has been sent.'; $('nEmail').value = '';
   });
 
   // ----- filters on listing pages -----
@@ -78,7 +121,7 @@
         var d = el.dataset;
         var ok = (!q || d.n.indexOf(q) >= 0) && (!st.f.vg || d.vg === '1') && (!st.f.gf || d.gf === '1') && (!st.f.quick || +d.t < 30) &&
           (!st.reg || d.reg.split('|').indexOf(st.reg) >= 0) && (!st.c || d.c === st.c) && (!st.m || d.m.indexOf(st.m) >= 0) &&
-          (!st.mo || (d.mo || '').split(' ').indexOf(st.mo) >= 0) && (!st.se || (d.se || '').split(' ').indexOf(st.se) >= 0);
+          (!st.mo || (d.mo || '').split(' ').indexOf(st.mo) >= 0) && (!st.se || (d.se || '').split(' ').indexOf(st.se) >= 0) && (!st.lv || d.lv === st.lv);
         el.style.display = ok ? '' : 'none'; if (ok) n++;
       });
       [].forEach.call(grid.querySelectorAll('.rcs'), function (sc) { var any = [].some.call(sc.querySelectorAll('.rc'), function (c) { return c.style.display !== 'none'; }); sc.style.display = any ? '' : 'none'; });
@@ -91,6 +134,18 @@
     $('q').addEventListener('input', function (e) { st.q = e.target.value; apply(); });
     if ($('fC')) $('fC').addEventListener('change', function (e) { st.c = e.target.value; apply(); });
     if ($('fM')) $('fM').addEventListener('change', function (e) { st.m = e.target.value; apply(); });
+    if ($('fL')) $('fL').addEventListener('change', function (e) { st.lv = e.target.value; apply(); });
+    cards.forEach(function (el, i) { el.dataset.o = i; });
+    var sortBy = function (k) {
+      [].forEach.call(grid.querySelectorAll('.rc-grid'), function (g) {
+        var cs = [].slice.call(g.children).filter(function (c) { return c.classList.contains('rc'); });
+        cs.sort(function (a, b) { return k === 't' ? (+a.dataset.t - +b.dataset.t) : k === 'n' ? a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) : (+a.dataset.o - +b.dataset.o); });
+        cs.forEach(function (c) { g.appendChild(c); });
+      });
+      if (grid.classList.contains('rc-grid')) { var cs2 = cards.slice(); cs2.sort(function (a, b) { return k === 't' ? (+a.dataset.t - +b.dataset.t) : k === 'n' ? a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) : (+a.dataset.o - +b.dataset.o); }); cs2.forEach(function (c) { grid.appendChild(c); }); }
+    };
+    if ($('fS')) $('fS').addEventListener('change', function (e) { sortBy(e.target.value); });
+    if ($('fClr')) $('fClr').addEventListener('click', function () { st = { q: '', f: {}, reg: '', c: '', m: '', mo: '', se: '', lv: '' }; ['q', 'fC', 'fM', 'fL', 'fS'].forEach(function (k) { if ($(k)) $(k).value = ''; }); sortBy(''); var n = document.querySelector('.tagnote'); if (n) n.remove(); apply(); });
     var pre = new URLSearchParams(location.search);
     if (pre.get('q')) { st.q = pre.get('q'); $('q').value = st.q; }
     if (pre.get('r')) st.reg = pre.get('r');
@@ -110,7 +165,8 @@
   if ($('fridge')) {
     var have = new Set(store.get('ga:fridge', [])), fr = $('fridge'), left = fr.querySelector('.fg-l');
     var score = function (r) { return r.f.filter(function (k) { return !have.has(k); }); };
-    var sync = function () { left.querySelectorAll('.tick').forEach(function (b) { b.setAttribute('aria-pressed', have.has(b.dataset.k) ? 'true' : 'false'); }); };
+    var sync = function () { left.querySelectorAll('.tick').forEach(function (b) { b.setAttribute('aria-pressed', have.has(b.dataset.k) ? 'true' : 'false'); }); var sel = $('fSel'); if (sel) sel.textContent = have.size ? 'You have ' + have.size + ': ' + Array.from(have).map(function (k) { return GA.ing[k] ? GA.ing[k][0] : k; }).join(', ') + '.' : 'Nothing selected yet.'; };
+    if ($('fQ')) $('fQ').addEventListener('input', function (e) { var q = e.target.value.trim().toLowerCase(); left.querySelectorAll('.tick').forEach(function (b) { b.hidden = !!q && b.textContent.toLowerCase().indexOf(q) < 0; }); left.querySelectorAll('h3').forEach(function (h) { var t = h.nextElementSibling; h.hidden = t && ![].some.call(t.querySelectorAll('.tick'), function (b) { return !b.hidden; }); }); });
     var render = function () {
       var ready = [], almost = [];
       if (have.size) GA.recipes.forEach(function (r) {
@@ -138,8 +194,9 @@
   // ----- saved -----
   if ($('savedG')) {
     var ids = store.get('ga:saved', []).filter(function (id) { return byId[id]; });
-    $('savedG').innerHTML = ids.map(function (id) { return plate(byId[id]); }).join('');
-    $('savedN').hidden = ids.length > 0;
+    var drawSaved = function () { ids = store.get('ga:saved', []).filter(function (id) { return byId[id]; }); $('savedG').innerHTML = ids.map(function (id) { return '<div class="sv-w">' + plate(byId[id]) + '<button type="button" class="sv-x" data-id="' + id + '" aria-label="Remove ' + esc(byId[id].n) + ' from saved">Remove</button></div>'; }).join(''); $('savedN').hidden = ids.length > 0; };
+    drawSaved();
+    $('savedG').addEventListener('click', function (e) { var b = e.target.closest('.sv-x'); if (!b) return; var l = store.get('ga:saved', []).filter(function (x) { return x !== b.dataset.id; }); store.set('ga:saved', l); savedList = l; drawSaved(); toast('Removed from your cookbook'); });
   }
 
   // ----- recipe page -----
@@ -165,13 +222,16 @@
     $('sMinus').addEventListener('click', function () { if (serv > 1) { serv--; draw(); drawP(); } });
     $('sPlus').addEventListener('click', function () { if (serv < 12) { serv++; draw(); drawP(); } });
     var sv = $('saveBtn'), list = store.get('ga:saved', []);
-    var paint = function () { var on = list.indexOf(id) >= 0; sv.textContent = on ? 'Saved' : 'Save'; sv.classList.toggle('gold', on); };
-    sv.addEventListener('click', function () { var i = list.indexOf(id); if (i >= 0) list.splice(i, 1); else list.push(id); store.set('ga:saved', list); paint(); });
+    var paint = function () { var on = list.indexOf(id) >= 0; sv.textContent = on ? 'Saved ♥' : 'Save'; sv.classList.toggle('gold', on); sv.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    sv.addEventListener('click', function () { list = store.get('ga:saved', []); var i = list.indexOf(id); if (i >= 0) list.splice(i, 1); else list.push(id); store.set('ga:saved', list); savedList = list; paint(); paintHearts(); toast(i >= 0 ? 'Removed from your cookbook' : 'Saved to your cookbook'); });
+    var sh = $('shareBtn'); if (sh) sh.addEventListener('click', function () { var u = sh.dataset.url, t = sh.dataset.title; if (navigator.share) navigator.share({ title: t, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('Link copied'); }, function () { toast(u); }); else toast(u); });
+    if ($('printBtn')) $('printBtn').addEventListener('click', function () { window.print(); });
     paint();
 
     var R = window.GA_R, cm = $('cm'), i = 0, left2 = 0, iv = 0, lock = null;
     var clock = function () { var m = Math.floor(left2 / 60), s = left2 % 60; $('cmClock').textContent = m + ':' + (s < 10 ? '0' : '') + s; };
-    var stop = function () { clearInterval(iv); iv = 0; $('cmStart').textContent = 'Start timer'; };
+    var stop = function (paused) { clearInterval(iv); iv = 0; $('cmStart').textContent = paused ? 'Resume' : 'Start timer'; };
+    var ding = function () { try { var A = window.AudioContext || window.webkitAudioContext, ac = new A(), o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + 1.2); o.start(); o.stop(ac.currentTime + 1.2); } catch (e) {} };
     var show = function () {
       stop();
       var s = R.steps[i], mins = s[1];
@@ -180,8 +240,11 @@
       $('cmTimer').hidden = !mins;
       left2 = mins * 60; clock(); $('cmClock').classList.remove('up');
       $('cmP').style.visibility = i ? 'visible' : 'hidden';
-      $('cmN').textContent = i === R.steps.length - 1 ? 'Finished' : 'Next';
+      $('cmN').textContent = i === R.steps.length - 1 ? 'Finish' : 'Next';
+      $('cmBar').style.width = ((i + 1) / R.steps.length * 100) + '%';
     };
+    $('cmIng').addEventListener('click', function () { var l = $('cmL'), o = l.hidden; l.hidden = !o; $('cmIng').setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    $('cmReset').addEventListener('click', function () { stop(); left2 = R.steps[i][1] * 60; clock(); $('cmClock').classList.remove('up'); });
     var wake = function () { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {}); };
     var closeCm = function () { stop(); cm.hidden = true; document.body.style.overflow = ''; if (lock) { lock.release().catch(function () {}); lock = null; } $('cookBtn').focus(); };
     $('cookBtn').addEventListener('click', function () { i = 0; cm.hidden = false; document.body.style.overflow = 'hidden'; show(); wake(); $('cmN').focus(); });
@@ -189,9 +252,10 @@
     $('cmP').addEventListener('click', function () { if (i > 0) { i--; show(); } });
     $('cmN').addEventListener('click', function () { if (i < R.steps.length - 1) { i++; show(); } else closeCm(); });
     $('cmStart').addEventListener('click', function () {
-      if (iv) { stop(); return; }
-      $('cmStart').textContent = 'Stop timer';
-      iv = setInterval(function () { left2--; clock(); if (left2 <= 0) { stop(); $('cmClock').textContent = "Time's up"; $('cmClock').classList.add('up'); if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } }, 1000);
+      if (iv) { stop(true); return; }
+      if (left2 <= 0) { left2 = R.steps[i][1] * 60; $('cmClock').classList.remove('up'); }
+      $('cmStart').textContent = 'Pause';
+      iv = setInterval(function () { left2--; clock(); if (left2 <= 0) { stop(); $('cmClock').textContent = "Time's up"; $('cmClock').classList.add('up'); ding(); if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } }, 1000);
     });
     document.addEventListener('keydown', function (e) { if (cm.hidden) return; if (e.key === 'Escape') closeCm(); if (e.key === 'ArrowRight') $('cmN').click(); if (e.key === 'ArrowLeft') $('cmP').click(); });
     document.addEventListener('visibilitychange', function () { if (!cm.hidden && document.visibilityState === 'visible') wake(); });
