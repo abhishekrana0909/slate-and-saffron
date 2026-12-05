@@ -261,5 +261,9 @@
     document.addEventListener('visibilitychange', function () { if (!cm.hidden && document.visibilityState === 'visible') wake(); });
   }
 
+
+  // home header turns solid once the page scrolls
+  document.addEventListener('scroll', function () { var t = document.getElementById('topbar'); if (t) t.classList.toggle('solid', window.scrollY > 40); }, { passive: true });
+
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(ROOT + 'sw.js').catch(function () {});
 })();
